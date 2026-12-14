@@ -1,4 +1,8 @@
 export default {
+  "Pipeline threads while loading": "Pipeline-Threads beim Laden",
+  "CPU threads that build shader pipelines while loading and preparing. Leave blank for Auto.": "CPU-Threads, die Shader-Pipelines beim Laden und Vorbereiten erstellen. Leer lassen für Auto.",
+  "Pipeline threads while playing": "Pipeline-Threads beim Spielen",
+  "CPU threads that build new shader pipelines during play. More can cost frames. Leave blank for Auto.": "CPU-Threads, die während des Spielens neue Shader-Pipelines erstellen. Mehr können Bilder kosten. Leer lassen für Auto.",
   "MVFG": "MVFG",
   "Apply FSR preset": "FSR-Profil anwenden",
   "Check setup again after changing the runner or paths.": "Prüfe die Einrichtung nach dem Ändern der Kompatibilitätsschicht oder der Pfade erneut.",

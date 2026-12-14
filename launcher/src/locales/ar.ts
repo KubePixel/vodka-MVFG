@@ -1,4 +1,8 @@
 export default {
+  "Pipeline threads while loading": "خيوط خطوط المعالجة أثناء التحميل",
+  "CPU threads that build shader pipelines while loading and preparing. Leave blank for Auto.": "خيوط المعالج التي تبني خطوط معالجة الظلال أثناء التحميل والتحضير. اتركه فارغًا لـ Auto.",
+  "Pipeline threads while playing": "خيوط خطوط المعالجة أثناء اللعب",
+  "CPU threads that build new shader pipelines during play. More can cost frames. Leave blank for Auto.": "خيوط المعالج التي تبني خطوط معالجة ظلال جديدة أثناء اللعب. المزيد قد يكلّف إطارات. اتركه فارغًا لـ Auto.",
   "MVFG": "MVFG",
   "Apply FSR preset": "تطبيق إعداد FSR المسبق",
   "Check setup again after changing the runner or paths.": "افحص الإعداد مجدداً بعد تغيير طبقة التوافق أو المسارات.",

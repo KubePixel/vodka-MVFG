@@ -455,6 +455,12 @@ pub(super) fn build(
     if let Some(mb) = launch.kept_mips_mb {
         child.env("LARP_KEPT_MIPS_MB", mb.to_string());
     }
+    if let Some(n) = launch.pipeline_workers {
+        child.env("LARP_PIPELINE_WORKERS", n.to_string());
+    }
+    if let Some(n) = launch.in_world_pipeline_workers {
+        child.env("LARP_IN_WORLD_PIPELINE_WORKERS", n.to_string());
+    }
     if let Some(cap) = launch.dstorage_cache_gb {
         child.env("LARP_DSTORAGE_CACHE_GB", cap.to_string());
     }

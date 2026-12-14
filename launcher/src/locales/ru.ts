@@ -1,5 +1,9 @@
 // English keys are also the fallback strings used by the launcher.
 export default {
+  "Pipeline threads while loading": "Потоки конвейеров при загрузке",
+  "CPU threads that build shader pipelines while loading and preparing. Leave blank for Auto.": "Потоки ЦП, которые создают конвейеры шейдеров при загрузке и подготовке. Оставьте пустым для Auto.",
+  "Pipeline threads while playing": "Потоки конвейеров во время игры",
+  "CPU threads that build new shader pipelines during play. More can cost frames. Leave blank for Auto.": "Потоки ЦП, которые создают новые конвейеры шейдеров во время игры. Больше потоков может стоить кадров. Оставьте пустым для Auto.",
   "MVFG": "MVFG",
   "Apply FSR preset": "Применить профиль FSR",
   "Check setup again after changing the runner or paths.": "Проверьте конфигурацию снова после смены слоя совместимости или путей.",

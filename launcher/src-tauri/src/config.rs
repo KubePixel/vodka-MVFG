@@ -91,6 +91,9 @@ pub struct LaunchOptions {
     pub rt: String,
     pub mip_bias: Option<f32>,
     pub subrender_workers: u8,
+    /// `LARP_PIPELINE_WORKERS` and `LARP_IN_WORLD_PIPELINE_WORKERS`; None: the runner's own count.
+    pub pipeline_workers: Option<u64>,
+    pub in_world_pipeline_workers: Option<u64>,
     pub lazy_pipelines: bool,
     pub prepare_mode: String,
     pub perf_overlay: bool,
@@ -131,6 +134,8 @@ impl Default for LaunchOptions {
             rt: "hardware".into(),
             mip_bias: None,
             subrender_workers: 8,
+            pipeline_workers: None,
+            in_world_pipeline_workers: None,
             lazy_pipelines: false,
             prepare_mode: "full".into(),
             perf_overlay: false,
@@ -347,6 +352,11 @@ impl Config {
         ensure!(
             (5..=8).contains(&options.subrender_workers),
             "Subrender workers must be between 5 and 8"
+        );
+        ensure!(
+            options.pipeline_workers.is_none_or(|n| (1..=32).contains(&n))
+                && options.in_world_pipeline_workers.is_none_or(|n| (1..=32).contains(&n)),
+            "Pipeline threads must be between 1 and 32"
         );
         for (label, value) in [
             ("Stream budget", options.stream_budget),

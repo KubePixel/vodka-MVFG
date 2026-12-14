@@ -1,6 +1,10 @@
 // Traditional Chinese launcher translations.
 // Adapted from the Simplified Chinese catalog with OpenCC and Taiwan-specific wording.
 export default {
+  "Pipeline threads while loading": "載入時的管線執行緒",
+  "CPU threads that build shader pipelines while loading and preparing. Leave blank for Auto.": "載入與準備時用於建立著色器管線的 CPU 執行緒。留空為 Auto。",
+  "Pipeline threads while playing": "遊戲時的管線執行緒",
+  "CPU threads that build new shader pipelines during play. More can cost frames. Leave blank for Auto.": "遊戲時用於建立新著色器管線的 CPU 執行緒。更多執行緒可能降低影格數。留空為 Auto。",
   "MVFG": "MVFG",
   "Apply FSR preset": "套用 FSR 預設",
   "Check setup again after changing the runner or paths.": "變更相容層或路徑後請重新檢查設定。",
