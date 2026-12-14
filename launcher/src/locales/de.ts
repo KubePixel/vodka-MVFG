@@ -1,4 +1,5 @@
 export default {
+  "MVFG": "MVFG",
   "Apply FSR preset": "FSR-Profil anwenden",
   "Check setup again after changing the runner or paths.": "Prüfe die Einrichtung nach dem Ändern der Kompatibilitätsschicht oder der Pfade erneut.",
   "Check the runner in System before playing.": "Prüfe vor dem Spielen die Kompatibilitätsschicht unter System.",
