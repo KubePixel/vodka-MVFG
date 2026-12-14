@@ -92,6 +92,9 @@ pub struct LaunchOptions {
     pub mip_bias: Option<f32>,
     /// Zero lets the runtime choose based on the available CPU threads.
     pub subrender_workers: u8,
+    /// `LARP_PIPELINE_WORKERS` and `LARP_IN_WORLD_PIPELINE_WORKERS`; None: the runner's own count.
+    pub pipeline_workers: Option<u64>,
+    pub in_world_pipeline_workers: Option<u64>,
     pub lazy_pipelines: bool,
     pub prepare_mode: String,
     pub perf_overlay: bool,
@@ -134,6 +137,8 @@ impl Default for LaunchOptions {
             rt: "hardware".into(),
             mip_bias: None,
             subrender_workers: 0,
+            pipeline_workers: None,
+            in_world_pipeline_workers: None,
             lazy_pipelines: false,
             prepare_mode: "full".into(),
             perf_overlay: false,
@@ -351,6 +356,11 @@ impl Config {
         ensure!(
             matches!(options.subrender_workers, 0 | 5..=8),
             "Choose Auto to match your CPU or select 5 to 8 rendering threads."
+        );
+        ensure!(
+            options.pipeline_workers.is_none_or(|n| (1..=32).contains(&n))
+                && options.in_world_pipeline_workers.is_none_or(|n| (1..=32).contains(&n)),
+            "Pipeline threads must be between 1 and 32"
         );
         for (label, value) in [
             ("Stream budget", options.stream_budget),
