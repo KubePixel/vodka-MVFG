@@ -1,28 +1,80 @@
 # VODKA-MVFG
 
+> **Compilación no oficial.** VODKA-MVFG es un fork personal de [skuza-oss/vodka](https://github.com/skuza-oss/vodka) 0.7.3, sin relación con sus autores. Añade el generador de fotogramas MVFG (2×-4× en cualquier tarjeta, también AMD), orden de fases de dibujo y ajustes de hilos para pipelines. Los fallos se reportan [aquí](https://github.com/KubePixel/vodka-MVFG/issues), no al proyecto VODKA.
+>
 > **Unofficial build.** VODKA-MVFG is a personal fork of [skuza-oss/vodka](https://github.com/skuza-oss/vodka) 0.7.3, not made or supported by the VODKA authors. It adds MVFG frame generation (2x-4x on any GPU, AMD included), out-of-order render phases and pipeline thread settings. Report problems [here](https://github.com/KubePixel/vodka-MVFG/issues), not to the VODKA project.
 
-## VODKA-MVFG: qué añade
+## Español
 
-Fork no oficial de VODKA 0.7.3, sin relación con sus autores. Rama `mejora-fases`.
+Rama `mejora-fases`. **[Descargar para Windows](https://github.com/KubePixel/vodka-MVFG/releases/latest)**
 
-**[Descargar para Windows](https://github.com/KubePixel/vodka-MVFG/releases/latest)** · Requisitos: Windows x64, procesador con AVX2 (Intel desde 2013, cualquier Ryzen) y tu propia copia del juego.
+**Requisitos:** Windows x64, procesador con AVX2 (Intel desde 2013, cualquier Ryzen) y tu propia copia del juego.
 
 | Mejora | Qué hace | Dónde se activa |
 |---|---|---|
-| **MVFG** | Generador de fotogramas propio de la capa, portado de LarpCity. Funciona en cualquier tarjeta, incluidas las AMD, en 2×, 3× y 4× (VODKA solo da 2× con FSR; 3× y 4× piden Intel Arc o RTX). | Lanzador → Frame generator → **MVFG**, y Frame generation 2×/3×/4×. |
+| **MVFG** | Generador de fotogramas propio de la capa, portado de LarpCity. Funciona en cualquier tarjeta, incluidas las AMD, en 2×, 3× y 4×. VODKA solo da 2× con FSR; 3× y 4× piden Intel Arc o RTX. | Lanzador → Frame generator → **MVFG**, y Frame generation 2×/3×/4×. |
 | **Orden de fases de dibujo** | 3 de los 8 hilos de dibujo atienden primero la fase que más espera, en lugar de ir en orden. | Siempre activo. |
-| **Hilos de pipelines** | Cuántos hilos del procesador compilan pipelines al cargar y durante el juego (1-32). En blanco es Auto (en un procesador de 16 hilos: 8 y 2). | Lanzador → ajustes avanzados → *Pipeline threads while loading / while playing*. |
+| **Hilos de pipelines** | Cuántos hilos del procesador compilan pipelines al cargar y durante el juego. | Lanzador → Ajustes → Avanzado (ver abajo). |
 | **Actualización manual del lanzador** | El lanzador no se actualiza solo: actualizar lo cambiaría por el VODKA oficial y perderías estas mejoras. | Siempre activo. |
 
 **Instalar:** descomprime el zip en una carpeta, crea un archivo vacío `vodka-portable.txt` junto a `vodka-launcher.exe` para que todo se guarde en esa carpeta, abre `vodka-launcher.exe`, elige la carpeta del juego y prepara los shaders la primera vez.
 
+### Cómo aumentar los hilos del procesador para pipelines
+
+1. Cierra el juego y abre `vodka-launcher.exe`.
+2. Entra en **Ajustes** → pestaña **Avanzado**.
+3. Escribe un número (de 1 a 32) en:
+   - **Hilos de pipelines al cargar**: hilos que compilan pipelines mientras el juego carga. Más hilos cargan antes y usan más memoria (unos 1,5 GB por hilo). Auto usa tres cuartos de los hilos del procesador (de 2 a 24), como mucho 8 con tarjeta AMD, y menos si falta RAM libre.
+   - **Hilos de pipelines al jugar**: hilos que compilan pipelines nuevas mientras juegas. Más hilos pueden quitar tirones al entrar en zonas nuevas, pero quitan procesador al juego y pueden bajar los fps. Auto usa 1 hilo por cada 6 del procesador, entre 1 y 3 (2 en uno de 16 hilos). No puede ser mayor que el valor de carga. Sube de uno en uno, por ejemplo a 3 o 4, y compara.
+   - **Con tarjeta AMD no pases de 8** en ninguno de los dos: el compilador del driver de AMD se cerraba con más a la vez, y por eso Auto se queda en 8. Al escribir un número, ese límite no se aplica.
+   - Estos campos no cambian *Preparar shaders*, que reparte sus hilos por su cuenta.
+4. Deja la casilla **en blanco** para volver a Auto.
+5. Abre el juego desde el lanzador: el cambio se aplica al arrancar.
+
+Para comprobarlo, en `logs\launcher.log` aparece `host pipeline workers: started ... while_held=N` (al cargar) y `in_world_cap=N` (al jugar). Sin lanzador, las variables de entorno `LARP_PIPELINE_WORKERS` y `LARP_IN_WORLD_PIPELINE_WORKERS` hacen lo mismo.
+
 **Medido en un PC** (Ryzen 7 7700X, RX 9070 XT, 1080p, la misma escena):
-- Orden de fases: +1,3 a +2,4 fps reales según la carga de la escena (por ejemplo, 42,5 → 44,9). Son dos rondas alternadas, sin cierres; la diferencia es pequeña y poco segura.
+- Orden de fases: +1,3 a +2,4 fps reales según la carga de la escena (por ejemplo, 42,5 → 44,9). Dos rondas alternadas, sin cierres; la diferencia es pequeña y poco segura.
 - MVFG 4×: 3 fotogramas generados por cada uno real, unos 3 minutos sin errores, 48,5-49 fps reales.
-- Los hilos de pipelines llegan al juego con los valores puestos.
+- Los hilos de pipelines llegan al juego con los valores puestos. No está medido cuánto cambian los fps o los tirones.
 
 **Sin probar:** MVFG 3×, la calidad de imagen de MVFG, sesiones largas y otros procesadores o tarjetas.
+
+## English
+
+Branch `mejora-fases`. **[Download for Windows](https://github.com/KubePixel/vodka-MVFG/releases/latest)**
+
+**Requirements:** Windows x64, a CPU with AVX2 (Intel since 2013, any Ryzen) and your own copy of the game.
+
+| Change | What it does | Where |
+|---|---|---|
+| **MVFG** | The layer's own frame generator, ported from LarpCity. Works on any GPU, AMD included, at 2x, 3x and 4x. VODKA only offers 2x with FSR; 3x and 4x need Intel Arc or RTX. | Launcher → Frame generator → **MVFG**, and Frame generation 2x/3x/4x. |
+| **Render phase order** | 3 of the 8 render threads serve the most-waiting phase first instead of going in order. | Always on. |
+| **Pipeline threads** | How many CPU threads build pipelines while loading and during play. | Launcher → Settings → Advanced (see below). |
+| **Manual launcher updates** | The launcher does not update itself: an update would replace it with official VODKA and drop these changes. | Always on. |
+
+**Install:** unzip to a folder, create an empty `vodka-portable.txt` next to `vodka-launcher.exe` so everything stays in that folder, open `vodka-launcher.exe`, pick the game folder and prepare shaders the first time.
+
+### How to raise the pipeline threads
+
+1. Close the game and open `vodka-launcher.exe`.
+2. Go to **Settings** → **Advanced** tab.
+3. Enter a number (1 to 32) in:
+   - **Pipeline threads while loading**: threads that build pipelines while the game loads. More load sooner and use more memory (about 1.5 GB each). Auto uses three quarters of your CPU threads (2 to 24), at most 8 with an AMD GPU, and fewer when free RAM is short.
+   - **Pipeline threads while playing**: threads that build new pipelines during play. More can cut stutter in new areas but take CPU from the game and can lower fps. Auto uses 1 per 6 CPU threads, from 1 to 3 (2 on a 16-thread CPU). It cannot exceed the loading value. Raise it one step at a time, e.g. to 3 or 4, and compare.
+   - **With an AMD GPU, stay at 8 or below** in both: AMD's driver compiler crashed with more at once, which is why Auto stops at 8. A number you type skips that cap.
+   - These fields do not change *Prepare Shaders*, which picks its own thread count.
+4. Leave the box **blank** to go back to Auto.
+5. Start the game from the launcher: the change applies at start.
+
+To check it, `logs\launcher.log` shows `host pipeline workers: started ... while_held=N` (loading) and `in_world_cap=N` (play). Without the launcher, the environment variables `LARP_PIPELINE_WORKERS` and `LARP_IN_WORLD_PIPELINE_WORKERS` do the same.
+
+**Measured on one PC** (Ryzen 7 7700X, RX 9070 XT, 1080p, same scene):
+- Phase order: +1.3 to +2.4 real fps depending on scene load (e.g. 42.5 → 44.9). Two alternated rounds, no crashes; the gain is small and not certain.
+- MVFG 4x: 3 generated frames per real one, about 3 minutes with no errors, 48.5-49 real fps.
+- Pipeline thread values reach the game. Their effect on fps or stutter is not measured.
+
+**Not tested:** MVFG 3x, MVFG image quality, long sessions, other CPUs and GPUs.
 
 ---
 
