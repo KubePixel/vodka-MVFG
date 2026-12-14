@@ -1,5 +1,9 @@
 # VODKA
 
+> **Unofficial build / Compilación no oficial.** This is a personal fork of [skuza-oss/vodka](https://github.com/skuza-oss/vodka) 0.7.3, not made or supported by the VODKA authors. Branch `mejora-fases` adds: out-of-order render phases, MVFG frame generation (2x-4x on any GPU, including AMD), pipeline thread fields in the launcher, and manual launcher updates. Windows builds: [Releases](https://github.com/KubePixel/vodka-respaldo/releases). Requires a CPU with AVX2. Report problems here, not to the VODKA project.
+>
+> Fork personal de VODKA 0.7.3, sin relación con sus autores. Añade orden de fases de dibujo, MVFG (2×-4× en cualquier tarjeta, también AMD), hilos de pipelines en el lanzador y actualización manual. Descargas en [Releases](https://github.com/KubePixel/vodka-respaldo/releases). Necesita un procesador con AVX2.
+
 **[💬 Join VODKA on Fluxer](https://fluxer.gg/KWtkSeP9)** · **[☕ Support on Ko-fi](https://ko-fi.com/skuza)**
 
 VODKA (by **skuza**) is a high-performance standalone Windows x64 fork of `larp`, an Xbox Series compatibility layer. It runs the title from a copy you supply and focuses on pushing rendered frame rates, VRAM stability, and effortless PC setup.
