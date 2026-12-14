@@ -65,6 +65,11 @@ struct Live {
 
 static LIVE: OnceLock<Live> = OnceLock::new();
 
+/// The recording threads the title has (the build's and the added ones).
+pub fn threads() -> usize {
+    LIVE.get().map_or(BUILT, |live| BUILT + live.added.len())
+}
+
 /// The element of an added thread (its number among the added ones, its
 /// index byte) in an array addressed by `by`.
 fn element(by: By, k: usize, index: u8) -> usize {

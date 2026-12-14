@@ -825,6 +825,35 @@ pub struct RenderPhases {
     pub id: usize,
     /// Our names for the numbers we know.
     pub names: &'static [(u32, &'static str)],
+    pub queue: Option<PhaseQueue>,
+}
+
+/// The queue of the recording workers' tasks, a phase each: a ring of 128
+/// pointers under a lock. `frame_run_render_phases` puts a frame's tasks
+/// there in the frame's order, all within some tens of microseconds, then
+/// a null for each worker; `frame_subrender_worker_main` takes the oldest
+/// and leaves at a null. The title waits for the tasks, and sends their
+/// lists, in the order it made them, whichever was recorded first.
+///
+/// A task's pages: one has a reservation while fewer unfinished tasks were
+/// made before it than there are workers (its "rank", `rank_bounds` in
+/// `subrender`), which is every task taken in the queue's order. One taken
+/// ahead of that order has the page its context kept and the common fifth
+/// of the pages until its rank comes down, and waits when those run out.
+#[derive(Debug, Clone, Copy)]
+pub struct PhaseQueue {
+    /// In `frame_subrender_worker_main`, the call that takes the queue's
+    /// lock (rcx) before the oldest task is read; and the function called.
+    pub take: crate::mips::CallSite,
+    pub lock: usize,
+    /// The ring, and two 32-bit counts under its lock: the index of the
+    /// task last taken (the oldest waiting is the next, 127 is followed by
+    /// 0) and the entries that wait.
+    pub ring: usize,
+    pub taken: usize,
+    pub waiting: usize,
+    /// The offset of the phase's number (32 bits) in a task.
+    pub id: usize,
 }
 
 /// The title's statements that a range of its graphics heap (regions R2 to
@@ -1522,6 +1551,14 @@ const HOOKS: &[Hooks] = &[Hooks {
             (79, "g-buffer, hair"),
             (82, "g-buffer, last"),
         ],
+        queue: Some(PhaseQueue {
+            take: crate::mips::CallSite { rva: 0x43C_42AC, bytes: [0xE8, 0x8F, 0x73, 0xAD, 0x00] },
+            lock: 0x4E9_B640,
+            ring: 0x9C3_BA30,
+            taken: 0x9C3_BE4C,
+            waiting: 0x9C3_BE50,
+            id: 8,
+        }),
     }),
     global_tables: Some(GlobalTables {
         // Each begins with four pushes (r15, r14, r13, r12).
