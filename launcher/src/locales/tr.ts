@@ -8,6 +8,7 @@ export default {
   "Estimated VRAM use meets or exceeds the usable budget of {0} GB.": "Tahmini VRAM kullanımı, kullanılabilir {0} GB sınırına ulaşıyor veya bu sınırı aşıyor.",
   "At most {0} GB of VRAM headroom.": "En fazla {0} GB boş VRAM kaldı.",
   "DLSS preset {0} is demanding on this GPU. Try preset K.": "DLSS {0} ön ayarı bu GPU’yu zorluyor. K ön ayarını deneyin.",
+  "MVFG": "MVFG",
   "Apply FSR preset": "FSR ön ayarını uygula",
   "Check setup again after changing the runner or paths.": "Uyumluluk katmanını veya yolları değiştirdikten sonra kurulumu yeniden kontrol edin.",
   "Check the runner in System before playing.": "Oynamadan önce Sistem sekmesinden uyumluluk katmanını kontrol edin.",

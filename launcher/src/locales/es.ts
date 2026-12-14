@@ -8,6 +8,7 @@ export default {
   "Estimated VRAM use meets or exceeds the usable budget of {0} GB.": "El uso estimado de VRAM alcanza o supera los {0} GB disponibles.",
   "At most {0} GB of VRAM headroom.": "Quedan como máximo {0} GB de VRAM.",
   "DLSS preset {0} is demanding on this GPU. Try preset K.": "El preajuste {0} de DLSS exige mucho a esta GPU. Prueba el preajuste K.",
+  "MVFG": "MVFG",
   "Apply FSR preset": "Aplicar preajuste FSR",
   "Check setup again after changing the runner or paths.": "Comprueba la configuración de nuevo tras cambiar la capa de compatibilidad o las rutas.",
   "Check the runner in System before playing.": "Comprueba la capa de compatibilidad en Sistema antes de jugar.",

@@ -8,6 +8,7 @@ export default {
   "Estimated VRAM use meets or exceeds the usable budget of {0} GB.": "يُقدّر أن استهلاك ذاكرة الفيديو يبلغ الحد المتاح البالغ {0} غيغابايت أو يتجاوزه.",
   "At most {0} GB of VRAM headroom.": "المتبقي من ذاكرة الفيديو لا يتجاوز {0} غيغابايت.",
   "DLSS preset {0} is demanding on this GPU. Try preset K.": "يتطلب إعداد DLSS المسبق {0} أداءً عاليًا من هذه البطاقة. جرّب الإعداد K.",
+  "MVFG": "MVFG",
   "Apply FSR preset": "تطبيق إعداد FSR المسبق",
   "Check setup again after changing the runner or paths.": "افحص الإعداد مجدداً بعد تغيير طبقة التوافق أو المسارات.",
   "Check the runner in System before playing.": "افحص طبقة التوافق في النظام قبل اللعب.",

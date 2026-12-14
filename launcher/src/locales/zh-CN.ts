@@ -9,6 +9,7 @@ export default {
   "Estimated VRAM use meets or exceeds the usable budget of {0} GB.": "预计显存占用达到或超过可用上限 {0} GB。",
   "At most {0} GB of VRAM headroom.": "剩余显存不超过 {0} GB。",
   "DLSS preset {0} is demanding on this GPU. Try preset K.": "DLSS 预设 {0} 对此显卡的负载较高。建议尝试预设 K。",
+  "MVFG": "MVFG",
   "Apply FSR preset": "应用 FSR 预设",
   "Check setup again after changing the runner or paths.": "更改兼容层或路径后请重新检查配置。",
   "Check the runner in System before playing.": "开始游戏前请在“系统”中检查兼容层。",

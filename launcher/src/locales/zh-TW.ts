@@ -10,6 +10,7 @@ export default {
   "Estimated VRAM use meets or exceeds the usable budget of {0} GB.": "預估顯示記憶體用量達到或超過可用上限 {0} GB。",
   "At most {0} GB of VRAM headroom.": "剩餘顯示記憶體最多為 {0} GB。",
   "DLSS preset {0} is demanding on this GPU. Try preset K.": "DLSS 預設 {0} 對此顯示卡的負載較高。建議試用預設 K。",
+  "MVFG": "MVFG",
   "Apply FSR preset": "套用 FSR 預設",
   "Check setup again after changing the runner or paths.": "變更相容層或路徑後請重新檢查設定。",
   "Check the runner in System before playing.": "開始遊戲前請在「系統」中檢查相容層。",

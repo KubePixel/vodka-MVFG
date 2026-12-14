@@ -9,6 +9,7 @@ export default {
   "Estimated VRAM use meets or exceeds the usable budget of {0} GB.": "Расчётный расход видеопамяти достигает доступных {0} ГБ или превышает их.",
   "At most {0} GB of VRAM headroom.": "Свободно не более {0} ГБ видеопамяти.",
   "DLSS preset {0} is demanding on this GPU. Try preset K.": "Профиль DLSS {0} сильно нагружает эту видеокарту. Попробуйте профиль K.",
+  "MVFG": "MVFG",
   "Apply FSR preset": "Применить профиль FSR",
   "Check setup again after changing the runner or paths.": "Проверьте конфигурацию снова после смены слоя совместимости или путей.",
   "Check the runner in System before playing.": "Проверьте слой совместимости в разделе «Система» перед игрой.",
