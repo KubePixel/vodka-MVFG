@@ -1,6 +1,10 @@
 // Traduction française du lanceur VODKA.
 // La clé est le texte anglais source ; utilisez les mêmes arguments numérotés ({0}, {1}…) dans la traduction.
 export default {
+  "Pipeline threads while loading": "Threads de pipelines au chargement",
+  "CPU threads that build shader pipelines while loading and preparing. Leave blank for Auto.": "Threads CPU qui construisent les pipelines de shaders pendant le chargement et la préparation. Laissez vide pour Auto.",
+  "Pipeline threads while playing": "Threads de pipelines en jeu",
+  "CPU threads that build new shader pipelines during play. More can cost frames. Leave blank for Auto.": "Threads CPU qui construisent de nouveaux pipelines de shaders en jeu. Davantage peut coûter des images. Laissez vide pour Auto.",
   "MVFG": "MVFG",
   "Apply FSR preset": "Appliquer le préréglage FSR",
   "Check setup again after changing the runner or paths.": "Vérifiez de nouveau la configuration après avoir changé la couche de compatibilité ou les chemins.",

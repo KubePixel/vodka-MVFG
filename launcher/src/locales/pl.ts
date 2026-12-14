@@ -1,4 +1,8 @@
 export default {
+  "Pipeline threads while loading": "Wątki potoków podczas wczytywania",
+  "CPU threads that build shader pipelines while loading and preparing. Leave blank for Auto.": "Wątki CPU tworzące potoki shaderów podczas wczytywania i przygotowania. Pozostaw puste dla Auto.",
+  "Pipeline threads while playing": "Wątki potoków podczas gry",
+  "CPU threads that build new shader pipelines during play. More can cost frames. Leave blank for Auto.": "Wątki CPU tworzące nowe potoki shaderów podczas gry. Więcej może kosztować klatki. Pozostaw puste dla Auto.",
   "MVFG": "MVFG",
   "Apply FSR preset": "Zastosuj profil FSR",
   "Check setup again after changing the runner or paths.": "Sprawdź konfigurację ponownie po zmianie warstwy zgodności lub ścieżek.",

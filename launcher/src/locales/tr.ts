@@ -1,4 +1,8 @@
 export default {
+  "Pipeline threads while loading": "Yüklemede pipeline iş parçacıkları",
+  "CPU threads that build shader pipelines while loading and preparing. Leave blank for Auto.": "Yükleme ve hazırlık sırasında shader pipeline’larını oluşturan CPU iş parçacıkları. Auto için boş bırakın.",
+  "Pipeline threads while playing": "Oyunda pipeline iş parçacıkları",
+  "CPU threads that build new shader pipelines during play. More can cost frames. Leave blank for Auto.": "Oyun sırasında yeni shader pipeline’ları oluşturan CPU iş parçacıkları. Daha fazlası kare kaybettirebilir. Auto için boş bırakın.",
   "MVFG": "MVFG",
   "Apply FSR preset": "FSR ön ayarını uygula",
   "Check setup again after changing the runner or paths.": "Uyumluluk katmanını veya yolları değiştirdikten sonra kurulumu yeniden kontrol edin.",

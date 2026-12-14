@@ -467,7 +467,13 @@ fn mfg_unlocker_auto_resolves_and_requires_streamline() {
 }
 
 /// These overrides pass through unless the user explicitly selects a mode.
-const OPTIONAL_OVERRIDES: &[&str] = &["LARP_D3D12_DRED", "LARP_DUALSENSE", "LARP_DS_SDL"];
+const OPTIONAL_OVERRIDES: &[&str] = &[
+    "LARP_D3D12_DRED",
+    "LARP_DUALSENSE",
+    "LARP_DS_SDL",
+    "LARP_PIPELINE_WORKERS",
+    "LARP_IN_WORLD_PIPELINE_WORKERS",
+];
 
 /// Every `"LARP_*"` key literal in `prepare_command`'s source, so a key added there later
 /// without adding it to [`MANAGED_LARP_ENV_KEYS`] fails this test.
@@ -566,6 +572,8 @@ fn every_key_prepare_command_sets_is_managed() {
     launch.ds_lightbar = "off".into();
     launch.mip_bias = Some(-0.5);
     launch.kept_mips_mb = Some(1024);
+    launch.pipeline_workers = Some(12);
+    launch.in_world_pipeline_workers = Some(3);
     launch.dstorage_cache_gb = Some(4);
     launch.gpu_crash_diagnostics = true;
     let child = prepare_command(&config, &root, Kind::Play).unwrap();

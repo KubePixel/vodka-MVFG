@@ -1,6 +1,10 @@
 // Full Korean (ko) launcher translations for VODKA.
 // English source text is the fallback and the lookup key. Keep numbered placeholders ({0}, {1}, ...) intact.
 export default {
+  "Pipeline threads while loading": "로딩 중 파이프라인 스레드",
+  "CPU threads that build shader pipelines while loading and preparing. Leave blank for Auto.": "로딩 및 준비 중에 셰이더 파이프라인을 만드는 CPU 스레드입니다. Auto는 비워 두세요.",
+  "Pipeline threads while playing": "플레이 중 파이프라인 스레드",
+  "CPU threads that build new shader pipelines during play. More can cost frames. Leave blank for Auto.": "플레이 중에 새 셰이더 파이프라인을 만드는 CPU 스레드입니다. 많을수록 프레임이 떨어질 수 있습니다. Auto는 비워 두세요.",
   "MVFG": "MVFG",
   "Apply FSR preset": "FSR 프리셋 적용",
   "Check setup again after changing the runner or paths.": "호환성 계층이나 경로를 변경한 후 설정을 다시 확인하세요.",
