@@ -1,5 +1,6 @@
 // English keys are also the fallback strings used by the launcher.
 export default {
+  "MVFG": "MVFG",
   "Apply FSR preset": "Применить профиль FSR",
   "Check setup again after changing the runner or paths.": "Проверьте конфигурацию снова после смены слоя совместимости или путей.",
   "Check the runner in System before playing.": "Проверьте слой совместимости в разделе «Система» перед игрой.",
