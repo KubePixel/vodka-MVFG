@@ -1,6 +1,11 @@
 // Full Japanese (ja) launcher translations for VODKA.
 // English source text is the fallback and the lookup key. Keep numbered placeholders ({0}, {1}, ...) intact.
 export default {
+  "Pipeline threads while loading": "読み込み時のパイプラインスレッド",
+  "CPU threads that build shader pipelines while loading and preparing. Leave blank for Auto.": "読み込みと準備の間にシェーダーパイプラインを作成する CPU スレッド数。空欄で自動。",
+  "Pipeline threads while playing": "プレイ中のパイプラインスレッド",
+  "CPU threads that build new shader pipelines during play. More can cost frames. Leave blank for Auto.": "プレイ中に新しいシェーダーパイプラインを作成する CPU スレッド数。多いとフレームレートが下がることがあります。空欄で自動。",
+  "MVFG": "MVFG",
   "Apply FSR preset": "FSR プリセットを適用",
   "Check setup again after changing the runner or paths.": "互換レイヤーやパスを変更したら、セットアップをもう一度確認してください。",
   "Check the runner in System before playing.": "プレイする前に「システム」で互換レイヤーを確認してください。",
