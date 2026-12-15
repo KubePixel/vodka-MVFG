@@ -1,19 +1,18 @@
 # VODKA-MVFG
 
-> **Compilación no oficial.** VODKA-MVFG es un fork personal de [skuza-oss/vodka](https://github.com/skuza-oss/vodka) 0.7.3, sin relación con sus autores. Añade el generador de fotogramas MVFG (2×-4× en cualquier tarjeta, también AMD), orden de fases de dibujo y ajustes de hilos para pipelines. Los fallos se reportan [aquí](https://github.com/KubePixel/vodka-MVFG/issues), no al proyecto VODKA.
+> **Compilación no oficial.** VODKA-MVFG es un fork personal de [skuza-oss/vodka](https://github.com/skuza-oss/vodka) 0.7.5, sin relación con sus autores. Añade el generador de fotogramas MVFG (2×-4× en cualquier tarjeta, también AMD) y ajustes de hilos para pipelines. Los fallos se reportan [aquí](https://github.com/KubePixel/vodka-MVFG/issues), no al proyecto VODKA.
 >
-> **Unofficial build.** VODKA-MVFG is a personal fork of [skuza-oss/vodka](https://github.com/skuza-oss/vodka) 0.7.3, not made or supported by the VODKA authors. It adds MVFG frame generation (2x-4x on any GPU, AMD included), out-of-order render phases and pipeline thread settings. Report problems [here](https://github.com/KubePixel/vodka-MVFG/issues), not to the VODKA project.
+> **Unofficial build.** VODKA-MVFG is a personal fork of [skuza-oss/vodka](https://github.com/skuza-oss/vodka) 0.7.5, not made or supported by the VODKA authors. It adds MVFG frame generation (2x-4x on any GPU, AMD included) and pipeline thread settings. Report problems [here](https://github.com/KubePixel/vodka-MVFG/issues), not to the VODKA project.
 
 ## Español
 
-Rama `mejora-fases`. **[Descargar para Windows](https://github.com/KubePixel/vodka-MVFG/releases/latest)**
+Rama `mejora-075`. La versión para VODKA 0.7.3 sigue en la rama `mejora-fases`. **[Descargar para Windows](https://github.com/KubePixel/vodka-MVFG/releases/latest)**
 
 **Requisitos:** Windows x64, procesador con AVX2 (Intel desde 2013, cualquier Ryzen) y tu propia copia del juego.
 
 | Mejora | Qué hace | Dónde se activa |
 |---|---|---|
 | **MVFG** | Generador de fotogramas propio de la capa, portado de LarpCity. Funciona en cualquier tarjeta, incluidas las AMD, en 2×, 3× y 4×. VODKA solo da 2× con FSR; 3× y 4× piden Intel Arc o RTX. | Lanzador → Frame generator → **MVFG**, y Frame generation 2×/3×/4×. |
-| **Orden de fases de dibujo** | 3 de los 8 hilos de dibujo atienden primero la fase que más espera, en lugar de ir en orden. | Siempre activo. |
 | **Hilos de pipelines** | Cuántos hilos del procesador compilan pipelines al cargar y durante el juego. | Lanzador → Ajustes → Avanzado (ver abajo). |
 | **Actualización manual del lanzador** | El lanzador no se actualiza solo: actualizar lo cambiaría por el VODKA oficial y perderías estas mejoras. | Siempre activo. |
 
@@ -33,8 +32,9 @@ Rama `mejora-fases`. **[Descargar para Windows](https://github.com/KubePixel/vod
 
 Para comprobarlo, en `logs\launcher.log` aparece `host pipeline workers: started ... while_held=N` (al cargar) y `in_world_cap=N` (al jugar). Sin lanzador, las variables de entorno `LARP_PIPELINE_WORKERS` y `LARP_IN_WORLD_PIPELINE_WORKERS` hacen lo mismo.
 
-**Medido en un PC** (Ryzen 7 7700X, RX 9070 XT, 1080p, la misma escena):
-- Orden de fases: +1,3 a +2,4 fps reales según la carga de la escena (por ejemplo, 42,5 → 44,9). Dos rondas alternadas, sin cierres; la diferencia es pequeña y poco segura.
+Nuestro orden de fases de dibujo (versión 0.7.3) ya no se incluye: VODKA 0.7.5 trae su propio reordenador de fases (*Dynamic LPT*), que toca el mismo punto del juego y hace más.
+
+**Medido en un PC con VODKA 0.7.3** (Ryzen 7 7700X, RX 9070 XT, 1080p, la misma escena):
 - MVFG 4×: 3 fotogramas generados por cada uno real, unos 3 minutos sin errores, 48,5-49 fps reales.
 - Los hilos de pipelines llegan al juego con los valores puestos. No está medido cuánto cambian los fps o los tirones.
 
@@ -42,14 +42,13 @@ Para comprobarlo, en `logs\launcher.log` aparece `host pipeline workers: started
 
 ## English
 
-Branch `mejora-fases`. **[Download for Windows](https://github.com/KubePixel/vodka-MVFG/releases/latest)**
+Branch `mejora-075`. The VODKA 0.7.3 version stays on branch `mejora-fases`. **[Download for Windows](https://github.com/KubePixel/vodka-MVFG/releases/latest)**
 
 **Requirements:** Windows x64, a CPU with AVX2 (Intel since 2013, any Ryzen) and your own copy of the game.
 
 | Change | What it does | Where |
 |---|---|---|
 | **MVFG** | The layer's own frame generator, ported from LarpCity. Works on any GPU, AMD included, at 2x, 3x and 4x. VODKA only offers 2x with FSR; 3x and 4x need Intel Arc or RTX. | Launcher → Frame generator → **MVFG**, and Frame generation 2x/3x/4x. |
-| **Render phase order** | 3 of the 8 render threads serve the most-waiting phase first instead of going in order. | Always on. |
 | **Pipeline threads** | How many CPU threads build pipelines while loading and during play. | Launcher → Settings → Advanced (see below). |
 | **Manual launcher updates** | The launcher does not update itself: an update would replace it with official VODKA and drop these changes. | Always on. |
 
@@ -69,8 +68,9 @@ Branch `mejora-fases`. **[Download for Windows](https://github.com/KubePixel/vod
 
 To check it, `logs\launcher.log` shows `host pipeline workers: started ... while_held=N` (loading) and `in_world_cap=N` (play). Without the launcher, the environment variables `LARP_PIPELINE_WORKERS` and `LARP_IN_WORLD_PIPELINE_WORKERS` do the same.
 
-**Measured on one PC** (Ryzen 7 7700X, RX 9070 XT, 1080p, same scene):
-- Phase order: +1.3 to +2.4 real fps depending on scene load (e.g. 42.5 → 44.9). Two alternated rounds, no crashes; the gain is small and not certain.
+Our render phase order (0.7.3 version) is no longer included: VODKA 0.7.5 has its own phase scheduler (*Dynamic LPT*), which patches the same spot in the game and does more.
+
+**Measured on one PC with VODKA 0.7.3** (Ryzen 7 7700X, RX 9070 XT, 1080p, same scene):
 - MVFG 4x: 3 generated frames per real one, about 3 minutes with no errors, 48.5-49 real fps.
 - Pipeline thread values reach the game. Their effect on fps or stutter is not measured.
 
