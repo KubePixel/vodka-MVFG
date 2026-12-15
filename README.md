@@ -34,11 +34,13 @@ Para comprobarlo, en `logs\launcher.log` aparece `host pipeline workers: started
 
 Nuestro orden de fases de dibujo (versión 0.7.3) ya no se incluye: VODKA 0.7.5 trae su propio reordenador de fases (*Dynamic LPT*), que toca el mismo punto del juego y hace más.
 
-**Medido en un PC con VODKA 0.7.3** (Ryzen 7 7700X, RX 9070 XT, 1080p, la misma escena):
+**Medido en un PC con VODKA 0.7.5** (Ryzen 7 7700X, RX 9070 XT, 1080p, la misma escena): MVFG 4× durante unos 3 minutos, sin errores ni cierres, 48-51,6 fps reales con 6.300-6.700 dibujos por fotograma, y los 95 shaders de reemplazo oficiales cargados.
+
+**Medido antes con VODKA 0.7.3:**
 - MVFG 4×: 3 fotogramas generados por cada uno real, unos 3 minutos sin errores, 48,5-49 fps reales.
 - Los hilos de pipelines llegan al juego con los valores puestos. No está medido cuánto cambian los fps o los tirones.
 
-**Sin probar:** MVFG 3×, la calidad de imagen de MVFG, sesiones largas y otros procesadores o tarjetas.
+**Sin probar:** el arreglo de lluvia de 0.7.5 junto con MVFG, MVFG 3×, la calidad de imagen de MVFG, sesiones largas y otros procesadores o tarjetas.
 
 ## English
 
@@ -70,11 +72,13 @@ To check it, `logs\launcher.log` shows `host pipeline workers: started ... while
 
 Our render phase order (0.7.3 version) is no longer included: VODKA 0.7.5 has its own phase scheduler (*Dynamic LPT*), which patches the same spot in the game and does more.
 
-**Measured on one PC with VODKA 0.7.3** (Ryzen 7 7700X, RX 9070 XT, 1080p, same scene):
+**Measured on one PC with VODKA 0.7.5** (Ryzen 7 7700X, RX 9070 XT, 1080p, same scene): MVFG 4x for about 3 minutes, no errors or crashes, 48-51.6 real fps at 6,300-6,700 draws per frame, with the 95 official replacement shaders loaded.
+
+**Measured earlier with VODKA 0.7.3:**
 - MVFG 4x: 3 generated frames per real one, about 3 minutes with no errors, 48.5-49 real fps.
 - Pipeline thread values reach the game. Their effect on fps or stutter is not measured.
 
-**Not tested:** MVFG 3x, MVFG image quality, long sessions, other CPUs and GPUs.
+**Not tested:** 0.7.5's rain fix together with MVFG, MVFG 3x, MVFG image quality, long sessions, other CPUs and GPUs.
 
 ---
 
