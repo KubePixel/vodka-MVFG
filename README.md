@@ -1,12 +1,12 @@
 # VODKA-MVFG
 
-> **Compilación no oficial.** VODKA-MVFG es un fork personal de [skuza-oss/vodka](https://github.com/skuza-oss/vodka) 0.7.5, sin relación con sus autores. Añade el generador de fotogramas MVFG (2×-4× en cualquier tarjeta, también AMD) y ajustes de hilos para pipelines. Los fallos se reportan [aquí](https://github.com/KubePixel/vodka-MVFG/issues), no al proyecto VODKA.
+> **Compilación no oficial.** VODKA-MVFG es un fork personal de [skuza-oss/vodka](https://github.com/skuza-oss/vodka) 0.7.6, sin relación con sus autores. Añade el generador de fotogramas MVFG (2×-4× en cualquier tarjeta, también AMD) y ajustes de hilos para pipelines. Los fallos se reportan [aquí](https://github.com/KubePixel/vodka-MVFG/issues), no al proyecto VODKA.
 >
-> **Unofficial build.** VODKA-MVFG is a personal fork of [skuza-oss/vodka](https://github.com/skuza-oss/vodka) 0.7.5, not made or supported by the VODKA authors. It adds MVFG frame generation (2x-4x on any GPU, AMD included) and pipeline thread settings. Report problems [here](https://github.com/KubePixel/vodka-MVFG/issues), not to the VODKA project.
+> **Unofficial build.** VODKA-MVFG is a personal fork of [skuza-oss/vodka](https://github.com/skuza-oss/vodka) 0.7.6, not made or supported by the VODKA authors. It adds MVFG frame generation (2x-4x on any GPU, AMD included) and pipeline thread settings. Report problems [here](https://github.com/KubePixel/vodka-MVFG/issues), not to the VODKA project.
 
 ## Español
 
-Rama `mejora-075`. La versión para VODKA 0.7.3 sigue en la rama `mejora-fases`. **[Descargar para Windows](https://github.com/KubePixel/vodka-MVFG/releases/latest)**
+Rama `mejora-076`. Las versiones anteriores siguen en las ramas `mejora-075` (VODKA 0.7.5) y `mejora-fases` (VODKA 0.7.3). **[Descargar para Windows](https://github.com/KubePixel/vodka-MVFG/releases/latest)**
 
 **Requisitos:** Windows x64, procesador con AVX2 (Intel desde 2013, cualquier Ryzen) y tu propia copia del juego.
 
@@ -32,19 +32,21 @@ Rama `mejora-075`. La versión para VODKA 0.7.3 sigue en la rama `mejora-fases`.
 
 Para comprobarlo, en `logs\launcher.log` aparece `host pipeline workers: started ... while_held=N` (al cargar) y `in_world_cap=N` (al jugar). Sin lanzador, las variables de entorno `LARP_PIPELINE_WORKERS` y `LARP_IN_WORLD_PIPELINE_WORKERS` hacen lo mismo.
 
-Nuestro orden de fases de dibujo (versión 0.7.3) ya no se incluye: VODKA 0.7.5 trae su propio reordenador de fases (*Dynamic LPT*), que toca el mismo punto del juego y hace más.
+Nuestro orden de fases de dibujo (versión 0.7.3) ya no se incluye: Desde la 0.7.5, VODKA trae su propio reordenador de fases (*Dynamic LPT*), que toca el mismo punto del juego y hace más.
 
-**Medido en un PC con VODKA 0.7.5** (Ryzen 7 7700X, RX 9070 XT, 1080p, la misma escena): MVFG 4× durante unos 3 minutos, sin errores ni cierres, 48-51,6 fps reales con 6.300-6.700 dibujos por fotograma, y los 95 shaders de reemplazo oficiales cargados.
+**Medido en un PC con VODKA 0.7.6** (Ryzen 7 7700X, RX 9070 XT, 1080p, la misma escena, MVFG 4×, 2 rondas de unos 3 minutos de cada versión, alternadas): 48,0 fps reales de media frente a 45,4 de la 0.7.5 en la misma tanda; en las escenas más pesadas (más de 7.500 dibujos por fotograma), unos 41 fps frente a unos 38. Sin errores en las rondas completas. La 0.7.6 cuenta más dibujos por fotograma (7.200-8.100 frente a unos 6.400); no se ha comprobado si dibuja más o solo los cuenta distinto. Como siempre, los primeros arranques con la caché a medio llenar pueden colgarse.
+
+**Medido antes con VODKA 0.7.5** (Ryzen 7 7700X, RX 9070 XT, 1080p, la misma escena): MVFG 4× durante unos 3 minutos, sin errores ni cierres, 48-51,6 fps reales con 6.300-6.700 dibujos por fotograma, y los 95 shaders de reemplazo oficiales cargados.
 
 **Medido antes con VODKA 0.7.3:**
 - MVFG 4×: 3 fotogramas generados por cada uno real, unos 3 minutos sin errores, 48,5-49 fps reales.
 - Los hilos de pipelines llegan al juego con los valores puestos. No está medido cuánto cambian los fps o los tirones.
 
-**Sin probar:** el arreglo de lluvia de 0.7.5 junto con MVFG, MVFG 3×, la calidad de imagen de MVFG, sesiones largas y otros procesadores o tarjetas.
+**Sin probar:** el arreglo de lluvia junto con MVFG, MVFG 3×, la calidad de imagen de MVFG, sesiones largas y otros procesadores o tarjetas.
 
 ## English
 
-Branch `mejora-075`. The VODKA 0.7.3 version stays on branch `mejora-fases`. **[Download for Windows](https://github.com/KubePixel/vodka-MVFG/releases/latest)**
+Branch `mejora-076`. Earlier versions stay on branches `mejora-075` (VODKA 0.7.5) and `mejora-fases` (VODKA 0.7.3). **[Download for Windows](https://github.com/KubePixel/vodka-MVFG/releases/latest)**
 
 **Requirements:** Windows x64, a CPU with AVX2 (Intel since 2013, any Ryzen) and your own copy of the game.
 
@@ -70,15 +72,17 @@ Branch `mejora-075`. The VODKA 0.7.3 version stays on branch `mejora-fases`. **[
 
 To check it, `logs\launcher.log` shows `host pipeline workers: started ... while_held=N` (loading) and `in_world_cap=N` (play). Without the launcher, the environment variables `LARP_PIPELINE_WORKERS` and `LARP_IN_WORLD_PIPELINE_WORKERS` do the same.
 
-Our render phase order (0.7.3 version) is no longer included: VODKA 0.7.5 has its own phase scheduler (*Dynamic LPT*), which patches the same spot in the game and does more.
+Our render phase order (0.7.3 version) is no longer included: since 0.7.5, VODKA has its own phase scheduler (*Dynamic LPT*), which patches the same spot in the game and does more.
 
-**Measured on one PC with VODKA 0.7.5** (Ryzen 7 7700X, RX 9070 XT, 1080p, same scene): MVFG 4x for about 3 minutes, no errors or crashes, 48-51.6 real fps at 6,300-6,700 draws per frame, with the 95 official replacement shaders loaded.
+**Measured on one PC with VODKA 0.7.6** (Ryzen 7 7700X, RX 9070 XT, 1080p, same scene, MVFG 4x, 2 alternating rounds of about 3 minutes per version): 48.0 real fps on average against 45.4 for 0.7.5 in the same session; in the heaviest scenes (over 7,500 draws per frame), about 41 fps against about 38. No errors in the completed rounds. 0.7.6 counts more draws per frame (7,200-8,100 against about 6,400); whether it draws more or only counts differently has not been checked. As always, the first launches while the cache is still filling can hang.
+
+**Measured earlier with VODKA 0.7.5** (Ryzen 7 7700X, RX 9070 XT, 1080p, same scene): MVFG 4x for about 3 minutes, no errors or crashes, 48-51.6 real fps at 6,300-6,700 draws per frame, with the 95 official replacement shaders loaded.
 
 **Measured earlier with VODKA 0.7.3:**
 - MVFG 4x: 3 generated frames per real one, about 3 minutes with no errors, 48.5-49 real fps.
 - Pipeline thread values reach the game. Their effect on fps or stutter is not measured.
 
-**Not tested:** 0.7.5's rain fix together with MVFG, MVFG 3x, MVFG image quality, long sessions, other CPUs and GPUs.
+**Not tested:** the rain fix together with MVFG, MVFG 3x, MVFG image quality, long sessions, other CPUs and GPUs.
 
 ---
 
